@@ -64,7 +64,7 @@ export const PROJECTS = [
       id: "Quorix adalah platform reseller infrastruktur digital (VPS, domain, managed database) yang dirancang untuk developer, startup, dan UMKM. Platform ini mengintegrasikan Next.js di frontend dengan Express API gateway di backend untuk mengotomatisasi siklus pemesanan, pembayaran, hingga penyediaan (provisioning) server. Dilengkapi sistem billing otomatis via payment gateway lokal, monitoring server, serta notifikasi WhatsApp real-time.",
       en: "Quorix is a reseller platform for digital infrastructure (VPS, domains, managed databases) designed for developers, startups, and MSMEs. The platform integrates a Next.js frontend with an Express API gateway backend to automate the full cycle from order and payment to server provisioning. It features an automated billing system via local payment gateways, server monitoring, and real-time WhatsApp notifications."
     },
-    thumbnail: "/Gambar/quorix_thumbnail.png",
+    thumbnail: "/Gambar/quorix_thumbnail.webp",
     problem: {
       id: "Proses pemesanan dan penyediaan (provisioning) VPS secara manual sangat tidak efisien bagi admin, sedangkan antarmuka provider VPS besar seringkali terlalu rumit bagi UMKM dan developer pemula di Indonesia.",
       en: "Manual VPS ordering and provisioning is highly inefficient for administrators, while the interfaces of major VPS providers are often overly complex for MSMEs and beginner developers in Indonesia."
