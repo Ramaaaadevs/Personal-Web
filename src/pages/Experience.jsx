@@ -4,8 +4,8 @@ import { EXPERIENCE } from "../data/projects";
 
 export default function Experience() {
   const { tData, language } = useLanguage();
-  // Default open the first item so visitors immediately see rich details
-  const [openMap, setOpenMap] = useState({ "work-0": true, "boot-0": true });
+  // Default open work experiences (LPMPP ITERA & KAI) while keeping bootcamp collapsed
+  const [openMap, setOpenMap] = useState({ "work-0": true, "work-1": true });
 
   const toggleDetail = (key) => {
     setOpenMap((prev) => ({ ...prev, [key]: !prev[key] }));

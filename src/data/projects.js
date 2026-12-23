@@ -3,6 +3,51 @@
 // ============================================================
 export const PROJECTS = [
   {
+    id: 11,
+    title: "Pasfoto Background Automator",
+    category: "machine-learning",
+    categoryLabel: {
+      id: "Sains Data & ML",
+      en: "Data Science & ML"
+    },
+    tags: ["Python", "OpenCV", "NumPy", "Pandas", "Streamlit"],
+    shortDesc: {
+      id: "Pipeline pengolahan citra digital hibrida (HSV/LAB, Sobel, Morfologi) untuk mengganti latar pasfoto formal secara otomatis.",
+      en: "Hybrid digital image processing pipeline (HSV/LAB, Sobel, Morphology) to automate formal ID photo background replacement."
+    },
+    fullDesc: {
+      id: "Aplikasi dan pipeline Pengolahan Citra Digital (IF25-40410) untuk mengotomatisasi penggantian latar belakang pasfoto mahasiswa ITERA menjadi merah (#DB1514) atau biru (#0090FF) formal. Menggabungkan standarisasi rasio 3:4, CLAHE + Gaussian blur, segmentasi warna ruang LAB & HSV, deteksi tepi Sobel sebagai edge barrier, border-connected foreground extraction, pembersihan morfologi, serta Gaussian edge blending. Diuji terhadap 50 citra pasfoto beranotasi ground truth manual (mask biner) melalui 4 skenario evaluasi dan studi ablasi.",
+      en: "Digital Image Processing (IF25-40410) pipeline and web app that automates formal background replacement (red #DB1514 / blue #0090FF) for ITERA student ID photos. Combines 3:4 standardization, CLAHE + Gaussian preprocessing, LAB & HSV color segmentation, Sobel edge barrier detection, border-connected foreground extraction, morphological cleanup, and Gaussian edge blending. Benchmarked across 50 manually annotated ground-truth images in 4 evaluation and ablation scenarios."
+    },
+    thumbnail: "/Gambar/pcd_pasfoto_thumbnail.webp",
+    problem: {
+      id: "Penyesuaian latar pasfoto formal secara manual memakan waktu, sedangkan thresholding warna sederhana sering bocor ke area pakaian/kulit atau menyisakan tepi kasar.",
+      en: "Manual formal ID photo background editing is time-consuming, while naive color thresholding often leaks into clothing/skin or leaves harsh jagged edges."
+    },
+    methodology: {
+      id: "Menerapkan pipeline modular OpenCV & NumPy: standarisasi 720×960, CLAHE pada kanal L-LAB, thresholding adaptif LAB+HSV berbasis sampel tepi atas, edge barrier Sobel, connected components border-connected, operasi morfologi closing/opening & hole-filling, serta Gaussian feathering. Dievaluasi pada skenario Baseline, Ablasi 1, Ablasi 2, dan Metode Usulan.",
+      en: "Implemented a modular OpenCV & NumPy pipeline: 720×960 standardization, LAB L-channel CLAHE, top-border adaptive LAB+HSV thresholding, Sobel edge barrier, border-connected component extraction, closing/opening morphology & hole-filling, and Gaussian edge feathering, benchmarked across Baseline, Ablation 1, Ablation 2, and Proposed configurations."
+    },
+    impact: {
+      id: "Metode Usulan meningkatkan rata-rata IoU dari 0,631 (Baseline) menjadi 0,734, Mean Recall dari 0,735 ke 0,873, dan Mean Dice dari 0,757 ke 0,824 dengan waktu proses rata-rata ~92 ms/citra, serta tersedia sebagai demo interaktif di Streamlit.",
+      en: "The Proposed hybrid pipeline improved mean IoU from 0.631 (Baseline) to 0.734, mean Recall from 0.735 to 0.873, and mean Dice from 0.757 to 0.824 at ~92 ms/image average runtime, deployed as an interactive Streamlit web app."
+    },
+    metrics: [
+      { label: { id: "Mean IoU", en: "Mean IoU" }, value: "0.734" },
+      { label: { id: "Mean Dice", en: "Mean Dice" }, value: "0.824" },
+      { label: { id: "Kecepatan", en: "Speed" }, value: "~92 ms" },
+    ],
+    github: "https://github.com/Ramaaaadevs/PCD-Tugas_Besar",
+    demo: "https://cihuy-tubes-pcd.streamlit.app/",
+    icon: "fa-camera-retro",
+    color: "#db1514",
+    colorLight: "rgba(219,21,20,0.10)",
+    role: { id: "Project Lead (Pengolahan Citra Digital)", en: "Project Lead (Digital Image Processing)" },
+    date: "Nov 2026 - Des 2026",
+    context: { id: "Tugas Besar Kuliah", en: "Course Capstone" },
+    featured: true,
+  },
+  {
     id: 10,
     title: "Quorix",
     category: "web-dev",
@@ -32,11 +77,7 @@ export const PROJECTS = [
       id: "Mengotomatisasi seluruh alur kerja dari pemesanan, pembayaran, hingga provisioning VPS dan pendaftaran domain dalam waktu kurang dari 10 menit, meminimalkan intervensi manual sebesar 100%.",
       en: "Automated the entire workflow from ordering and payment to VPS provisioning and domain registration in under 10 minutes, minimizing manual intervention by 100%."
     },
-    metrics: [
-      { label: { id: "Teknologi", en: "Technology" }, value: "Next.js" },
-      { label: { id: "Provisioning", en: "Provisioning" }, value: "< 10 min" },
-      { label: { id: "Otomatisasi", en: "Automation" }, value: "100%" },
-    ],
+    metrics: [],
     github: "https://github.com/Ramaaaadevs/quorix-platform",
     demo: "https://quorix.web.id/",
     icon: "fa-server",
@@ -132,7 +173,7 @@ export const PROJECTS = [
     metrics: [
       { label: { id: "Stasiun", en: "Stations" }, value: "12" },
       { label: { id: "Polutan", en: "Pollutants" }, value: "6" },
-      { label: { id: "Deploy", en: "Deployment" }, value: "Streamlit" },
+      { label: { id: "Periode", en: "Period" }, value: "2013–2017" },
     ],
     github: "https://github.com/Ramaaaadevs/DBS-Air-Quality-Beijing",
     demo: "https://rama-air-quality-beijing.streamlit.app",
@@ -178,11 +219,7 @@ export const PROJECTS = [
       id: "Menghasilkan visualisasi interaktif terintegrasi yang berhasil memetakan area rawan kecelakaan tinggi (hotspots) serta mengidentifikasi faktor cuaca dan pencahayaan utama yang berkontribusi pada kecelakaan.",
       en: "Produced integrated interactive visualizations that mapped high road accident hotspots and identified key weather and lighting factors contributing to accidents."
     },
-    metrics: [
-      { label: { id: "Alat", en: "Tools" }, value: "3" },
-      { label: { id: "Tahun Data", en: "Data Year" }, value: "2024" },
-      { label: { id: "Fokus", en: "Focus" }, value: "Geospatial" },
-    ],
+    metrics: [],
     github: "https://github.com/Ramaaaadevs/Visualisasi-Data-dan-Informasi",
     demo: null,
     slides: [
@@ -228,11 +265,7 @@ export const PROJECTS = [
       id: "Meningkatkan partisipasi belajar siswa kelas dasar, mendigitalisasi materi ajar sekolah secara ramah anak, dan mempermudah guru dalam memberikan evaluasi harian secara otomatis.",
       en: "Increased class participation among primary students, digitized school teaching materials in a child-friendly format, and simplified automated daily evaluations for teachers."
     },
-    metrics: [
-      { label: { id: "Teknologi", en: "Technology" }, value: "Next.js" },
-      { label: { id: "Target", en: "Target Users" }, value: "SDN 39 TBT" },
-      { label: { id: "Umpan Balik", en: "Feedback" }, value: "Real-time" },
-    ],
+    metrics: [],
     github: "https://github.com/Ramaaaadevs/Website-Edukasi-SDN39TBT",
     demo: "https://60kuiz.web.id/",
     icon: "fa-graduation-cap",
@@ -274,11 +307,7 @@ export const PROJECTS = [
       id: "Mencegah tabrakan jadwal hingga 100%, mempercepat proses reservasi lapangan olahraga, dan mengeliminasi proses konfirmasi manual yang tidak efisien.",
       en: "Eliminated booking conflicts completely (100% reduction), speeded up court reservation processing times, and removed inefficient manual validation workflows."
     },
-    metrics: [
-      { label: { id: "Sinkronisasi", en: "Sync Type" }, value: "WebSockets" },
-      { label: { id: "Backend", en: "Backend" }, value: "Laravel 13" },
-      { label: { id: "Pencegahan", en: "Prevention" }, value: "100%" },
-    ],
+    metrics: [],
     github: "https://github.com/Ramaaaadevs/gor-nusantara",
     demo: "https://ramaaaadevs.github.io/gor-nusantara/",
     icon: "fa-futbol",
@@ -319,11 +348,7 @@ export const PROJECTS = [
       id: "Menyediakan portal pencarian pustaka yang ringan, responsif, dan mudah diakses tanpa memerlukan login atau resource server backend tambahan.",
       en: "Provided a lightweight, highly responsive, and accessible book catalog viewer without requiring login flows or backend server resources."
     },
-    metrics: [
-      { label: { id: "Integrasi", en: "Integration" }, value: "REST API" },
-      { label: { id: "Responsif", en: "Responsive" }, value: "Yes" },
-      { label: { id: "Katalog", en: "Catalog Size" }, value: "Millions" },
-    ],
+    metrics: [],
     github: "https://github.com/Ramaaaadevs/uts-pemweb-123140116",
     demo: "https://libsearch-pencarianbuku.vercel.app/",
     icon: "fa-book",
@@ -365,11 +390,7 @@ export const PROJECTS = [
       id: "Mempercepat pembuatan itinerary perjalanan dari hitungan jam menjadi hitungan detik dengan AI, serta memfasilitasi pencatatan keuangan perjalanan secara offline yang andal.",
       en: "Reduced itinerary planning times from hours to seconds using AI, while providing a reliable offline tracker for travel finance management."
     },
-    metrics: [
-      { label: { id: "Platform", en: "Platforms" }, value: "Android" },
-      { label: { id: "AI Generator", en: "AI Engine" }, value: "Gemini API" },
-      { label: { id: "Penyimpanan", en: "Offline Sync" }, value: "SQLDelight" },
-    ],
+    metrics: [],
     github: "https://github.com/Ramaaaadevs/Proyek-Pengembangan-Aplikasi-Mobile",
     demo: null,
     icon: "fa-route",
@@ -379,7 +400,7 @@ export const PROJECTS = [
     role: { id: "Pengembang Mobile", en: "Mobile Developer" },
     date: "Mar 2025 - Mei 2025",
     context: { id: "Tugas Kuliah ", en: "College Project " },
-    featured: true,
+    featured: false,
   },
   {
     id: 8,
@@ -411,11 +432,7 @@ export const PROJECTS = [
       id: "Bot berhasil mengungguli bot greedy standar dengan efisiensi pengumpulan poin yang lebih tinggi dan tingkat kegagalan simpan (diamond hangus) sebesar 0%.",
       en: "The bot outperformed standard greedy bots, achieving higher collection efficiency and a 0% point loss (burnt diamonds) rate."
     },
-    metrics: [
-      { label: { id: "Algoritma", en: "Algorithm" }, value: "Greedy TW" },
-      { label: { id: "Kehilangan", en: "Point Loss" }, value: "0%" },
-      { label: { id: "Bahasa", en: "Language" }, value: "Python 3" },
-    ],
+    metrics: [],
     github: "https://github.com/Ramaaaadevs/Tubes1_Void",
     demo: null,
     icon: "fa-robot",
@@ -456,11 +473,7 @@ export const PROJECTS = [
       id: "Menciptakan media belajar aritmetika yang interaktif dan menyenangkan untuk siswa SD, merangsang jiwa kompetitif mereka melalui fitur Time Attack dan High Score.",
       en: "Created an interactive and engaging tool for primary school students, encouraging repetitive practice through high-score incentives and Time Attack constraints."
     },
-    metrics: [
-      { label: { id: "Pustaka", en: "Library" }, value: "Pygame" },
-      { label: { id: "Tingkat", en: "Difficulties" }, value: "3 Modes" },
-      { label: { id: "Skor", en: "Score Save" }, value: "JSON Local" },
-    ],
+    metrics: [],
     github: "https://github.com/Ramaaaadevs/MathSprint",
     demo: null,
     icon: "fa-calculator",
@@ -515,6 +528,21 @@ export const VIZ_SOURCES = [
       en: "Beijing Air Quality · 12 Monitoring Stations"
     },
     icon: "fa-cloud",
+  },
+  {
+    id: "streamlit-pcd",
+    label: "Pasfoto Background Automator — Streamlit",
+    src: "https://cihuy-tubes-pcd.streamlit.app/?embed=true",
+    link: "https://cihuy-tubes-pcd.streamlit.app/",
+    fallbackText: {
+      id: "Memuat aplikasi Streamlit...",
+      en: "Loading Streamlit app..."
+    },
+    fallbackSub: {
+      id: "Otomatisasi Latar Pasfoto Formal · Segmentasi HSV/LAB & Sobel",
+      en: "Formal ID Photo Background Automator · HSV/LAB & Sobel"
+    },
+    icon: "fa-camera-retro",
   },
   {
     id: "tableau-ukaccident",
@@ -1121,6 +1149,7 @@ export const TECH_ICONS = {
   "Docker": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg",
   "Node.js": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg",
   "Pandas": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pandas/pandas-original.svg",
+  "NumPy": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/numpy/numpy-original.svg",
   "OpenCV": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/opencv/opencv-original.svg",
   "Compose Multiplatform": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jetpackcompose/jetpackcompose-original.svg",
   "Tableau": "https://cdn.jsdelivr.net/gh/gilbarbara/logos/logos/tableau.svg",
@@ -1169,6 +1198,45 @@ export const EDUCATION = [
 export const EXPERIENCE = [
   {
     type: "single",
+    company: "LPMPP, Institut Teknologi Sumatera (ITERA)",
+    logo: "https://upload.wikimedia.org/wikipedia/commons/e/ef/Logo_ITERA.png",
+    role: {
+      id: "Software Developer Intern",
+      en: "Software Developer Intern"
+    },
+    employmentType: {
+      id: "Magang",
+      en: "Internship"
+    },
+    period: {
+      id: "Sep 2026 - Sekarang · 4 Bln",
+      en: "Sep 2026 - Present · 4 Months"
+    },
+    location: {
+      id: "Kabupaten Lampung Selatan, Lampung, Indonesia · Hibrida",
+      en: "South Lampung Regency, Lampung, Indonesia · Hybrid"
+    },
+    bullets: [
+      {
+        id: "Mengembangkan dan memelihara modul backend serta REST API untuk sistem informasi evaluasi kurikulum institusi menggunakan Next.js, TypeScript, Prisma ORM, dan PostgreSQL.",
+        en: "Developing and maintaining backend modules and REST APIs for an institutional curriculum evaluation system using Next.js, TypeScript, Prisma ORM, and PostgreSQL."
+      },
+      {
+        id: "Merancang alur validasi dan integritas data akademik yang mencakup validasi rentang nilai, penyeragaman presisi kalkulasi, penguncian periode, serta immutable approval snapshot.",
+        en: "Engineered academic data integrity and validation workflows, including score range enforcement, calculation precision standardization, period locking, and immutable approval snapshots."
+      },
+      {
+        id: "Mengimplementasikan sinkronisasi data akademik terjadwal yang idempoten bersama penyelarasan hak akses berbasis peran (RBAC).",
+        en: "Implemented scheduled, idempotent academic data synchronization alongside role-based access control (RBAC) alignment."
+      },
+      {
+        id: "Mengoptimalkan query API, menambahkan indexing B-Tree pada PostgreSQL, dan memindahkan kalkulasi ulang ke async debounced queue, sehingga menjaga error rate 0% pada load test hingga 500 VU serta memangkas latensi login p95 dari ~14,5 detik menjadi ~217 ms (300 VU).",
+        en: "Optimized API queries, added PostgreSQL B-Tree indexes, and offloaded recalculations to an async debounced queue, maintaining a 0% error rate under load tests up to 500 VUs and cutting p95 login latency from ~14.5s to ~217 ms (300 VUs)."
+      }
+    ]
+  },
+  {
+    type: "single",
     company: "PT Kereta Api Indonesia (Persero)",
     logo: "/Gambar/kai-logo.webp",
     role: {
@@ -1180,8 +1248,8 @@ export const EXPERIENCE = [
       en: "Apprenticeship"
     },
     period: {
-      id: "Jul 2026 - Sekarang · 1 Bln",
-      en: "Jul 2026 - Present · 1 Month"
+      id: "Jul 2026 - Agu 2026 · 2 Bln",
+      en: "Jul 2026 - Aug 2026 · 2 Months"
     },
     location: {
       id: "Kota Bandar Lampung, Lampung, Indonesia · Luring",
@@ -1189,12 +1257,16 @@ export const EXPERIENCE = [
     },
     bullets: [
       {
-        id: "Melaksanakan Praktik Kerja Lapangan (PKL) di divisi Teknologi Informasi PT Kereta Api Indonesia (Persero).",
-        en: "Conducting field work internship (PKL) in the Information Technology division of PT Kereta Api Indonesia (Persero)."
+        id: "Melaksanakan Praktik Kerja Lapangan (PKL) di divisi Teknologi Informasi PT Kereta Api Indonesia (Persero) dengan fokus pada pengembangan layanan backend pemantauan historis.",
+        en: "Completed a field work internship (PKL) in the Information Technology division of PT Kereta Api Indonesia (Persero), focusing on backend service development for historical operational monitoring."
       },
       {
-        id: "Terlibat dalam pemeliharaan, pengembangan, dan dukungan sistem teknologi informasi operasional perusahaan.",
-        en: "Involved in the maintenance, development, and support of company operational information technology systems."
+        id: "Membangun REST API menggunakan Python (FastAPI), SQLAlchemy, dan PostgreSQL dengan autentikasi JWT/bcrypt serta pembatasan laju permintaan (rate limiting).",
+        en: "Built REST APIs using Python (FastAPI), SQLAlchemy, and PostgreSQL with JWT/bcrypt authentication and request rate limiting."
+      },
+      {
+        id: "Mengimplementasikan penjadwalan sinkronisasi otomatis harian (APScheduler) dari spreadsheet operasional ke basis data relasional untuk kebutuhan dashboard monitoring.",
+        en: "Implemented automated daily synchronization schedules (APScheduler) from operational spreadsheets to a relational database to power monitoring dashboards."
       }
     ]
   },
@@ -1211,8 +1283,8 @@ export const EXPERIENCE = [
       en: "Part-time"
     },
     period: {
-      id: "Feb 2026 - Sekarang · 5 Bln",
-      en: "Feb 2026 - Present · 5 Months"
+      id: "Feb 2026 - Jul 2026 · 6 Bln",
+      en: "Feb 2026 - Jul 2026 · 6 Months"
     },
     location: {
       id: "Daring",
@@ -1220,12 +1292,16 @@ export const EXPERIENCE = [
     },
     bullets: [
       {
-        id: "Terpilih sebagai salah satu dari 3.000 penerima beasiswa dari puluhan ribu pendaftar di seluruh Indonesia untuk program intensif Data Science oleh DBS Foundation x Dicoding.",
-        en: "Selected as 1 of 3000 scholars out of tens of thousands of applicants nationwide for an intensive Data Science program by DBS Foundation x Dicoding."
+        id: "Terpilih sebagai 1 dari 2.800 peserta (dari 70.000 pendaftar di 364 universitas) pada jalur Data Scientist dalam program studi independen intensif Coding Camp 2026 oleh DBS Foundation x Dicoding (status kelulusan: Full Graduated).",
+        en: "Selected as 1 of 2,800 participants (out of 70,000 applicants across 364 universities) on the Data Scientist path in the intensive Coding Camp 2026 independent study program by DBS Foundation x Dicoding (Full Graduated)."
       },
       {
-        id: "Menyelesaikan alur belajar terstruktur dan proyek praktis yang berfokus pada masalah data dunia nyata.",
-        en: "Completing structured learning paths and hands-on projects focused on real-world data problems."
+        id: "Menyelesaikan kurikulum end-to-end Data Science, mencakup analisis data eksploratif (Pandas), pemrosesan data, matematika untuk data science, visualisasi data, machine learning (Scikit-learn), serta 7 sesi ILT Soft Skills, literasi finansial, dan bahasa Inggris.",
+        en: "Completed an end-to-end Data Science curriculum covering exploratory data analysis (Pandas), data processing, mathematics for data science, data visualization, machine learning (Scikit-learn), alongside 7 ILT Soft Skills sessions, financial literacy, and English modules."
+      },
+      {
+        id: "Mengembangkan dashboard analisis kualitas udara Beijing (12 stasiun, 6 polutan) serta memimpin pipeline Data Science pada proyek capstone tim lintas divisi (FaceFit Barber, tim 6 orang): kurasi & pembersihan data wajah multi-sumber, geometric labeling via MediaPipe FaceMesh, penyeimbangan 5.820 gambar (rasio IR turun dari 25,8× ke 1,45×), dan deployment dashboard Streamlit.",
+        en: "Built an interactive Beijing air quality analytics dashboard (12 stations, 6 pollutants) and led the Data Science pipeline for a 6-member cross-functional capstone (FaceFit Barber): multi-source facial dataset curation & cleaning, geometric labeling via MediaPipe FaceMesh, balancing 5,820 images (reducing imbalance ratio from 25.8× to 1.45×), and Streamlit dashboard deployment."
       }
     ]
   },
@@ -1242,6 +1318,26 @@ export const EXPERIENCE = [
       en: "South Lampung Regency, Lampung, Indonesia · On-site"
     },
     roles: [
+      {
+        role: {
+          id: "Artificial Intelligence Class Assistant",
+          en: "Artificial Intelligence Class Assistant"
+        },
+        period: {
+          id: "Sep 2026 - Sekarang · 4 Bln",
+          en: "Sep 2026 - Present · 4 Months"
+        },
+        bullets: [
+          {
+            id: "Mendampingi perkuliahan dan sesi asistensi mata kuliah Inteligensi Buatan yang mencakup intelligent agents, algoritma pencarian & CSP, probabilistic reasoning, hingga dasar machine learning dan neural networks.",
+            en: "Assisting lectures and mentoring sessions for the Artificial Intelligence course covering intelligent agents, search & CSP algorithms, probabilistic reasoning, and machine learning / neural networks fundamentals."
+          },
+          {
+            id: "Membantu mahasiswa memahami implementasi studi kasus kecerdasan buatan berbasis Python serta mengevaluasi tugas dan laporan proyek kelas.",
+            en: "Guiding students through Python-based AI case study implementations while supporting assignment grading and class project evaluations."
+          }
+        ]
+      },
       {
         role: {
           id: "Asisten Praktikum Teknologi Digital Dasar",

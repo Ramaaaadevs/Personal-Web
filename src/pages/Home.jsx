@@ -105,7 +105,7 @@ export default function Home() {
           {language === "id" ? (
             <>
               <p>
-                Saya adalah mahasiswa <strong>Teknik Informatika di Institut Teknologi Sumatera (ITERA)</strong> dengan fokus mendalam pada <strong>Sains Data, Analisis Data, dan Pengembangan Web Fullstack</strong>. Saat ini saya juga aktif sebagai peserta terpilih dalam program <strong>DBS Foundation Coding Camp 2026 (Data Scientist Cohort)</strong> serta melaksanakan magang TI di <strong>PT Kereta Api Indonesia (Persero)</strong>.
+                Saya adalah mahasiswa <strong>Teknik Informatika di Institut Teknologi Sumatera (ITERA)</strong> dengan fokus mendalam pada <strong>Sains Data, Analisis Data, dan Pengembangan Web Fullstack</strong>. Saat ini saya aktif sebagai <strong>Software Developer Intern di LPMPP ITERA</strong>, dengan pengalaman sebelumnya sebagai <strong>Data Scientist Cohort di DBS Foundation Coding Camp 2026</strong> dan <strong>IT Intern di PT Kereta Api Indonesia (Persero)</strong>.
               </p>
               <p>
                 Fokus utama saya adalah mengubah kumpulan data mentah menjadi wawasan strategis melalui pemodelan prediktif, visualisasi informasi interaktif, serta merancang sistem aplikasi web terotomatisasi yang bersih, skalabel, dan berdampak nyata.
@@ -114,10 +114,10 @@ export default function Home() {
           ) : (
             <>
               <p>
-                I am an <strong>Informatics Engineering student at Sumatra Institute of Technology (ITERA)</strong> specializing in <strong>Data Science, Data Analytics, and Fullstack Web Development</strong>. Currently, I am an active scholar in the <strong>DBS Foundation Coding Camp 2026 (Data Scientist Cohort)</strong> and an IT Intern at <strong>PT Kereta Api Indonesia (Persero)</strong>.
+                I am an <strong>Informatics Engineering student at Sumatra Institute of Technology (ITERA)</strong> specializing in <strong>Data Science, Data Analytics, and Fullstack Web Development</strong>. Currently, I work as a <strong>Software Developer Intern at LPMPP ITERA</strong>, building on previous experience as a <strong>Data Scientist Cohort at DBS Foundation Coding Camp 2026</strong> and an <strong>IT Intern at PT Kereta Api Indonesia (Persero)</strong>.
               </p>
               <p>
-                My primary focus is transforming raw, complex datasets into actionable insights through predictive modeling and interactive visual storytelling—while engineering clean, automated web platforms that deliver real-world impact.
+                My primary focus is transforming raw, complex datasets into actionable insights through predictive modeling and interactive visual storytelling, while engineering clean, automated web platforms that deliver real-world impact.
               </p>
             </>
           )}

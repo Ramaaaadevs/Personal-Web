@@ -8,10 +8,11 @@ export default function Projects() {
   const [selectedProject, setSelectedProject] = useState(null);
   const { tData, language } = useLanguage();
 
-  const filtered =
+  const filtered = (
     activeFilter === "all"
-      ? PROJECTS
-      : PROJECTS.filter((p) => p.category === activeFilter);
+      ? [...PROJECTS]
+      : PROJECTS.filter((p) => p.category === activeFilter)
+  ).sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)));
 
   const getCategoryCount = (val) => {
     if (val === "all") return PROJECTS.length;

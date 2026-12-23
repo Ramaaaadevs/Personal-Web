@@ -4,7 +4,7 @@ import { useLanguage } from "../context/LanguageContext";
 import { TECH_ICONS } from "../data/projects";
 
 export default function ProjectModal({ project, onClose }) {
-  const { t, tData } = useLanguage();
+  const { t, tData, language } = useLanguage();
   const [showSlideshow, setShowSlideshow] = useState(false);
   const [activeSlideIndex, setActiveSlideIndex] = useState(0);
 
@@ -37,6 +37,19 @@ export default function ProjectModal({ project, onClose }) {
 
   if (!project) return null;
   const p = project;
+  const isDataProject = ["analysis", "visualization", "machine-learning"].includes(p.category);
+
+  const sectionLabels = isDataProject
+    ? {
+        challenge: language === "id" ? "Tantangan & Masalah" : "Problem Statement",
+        methodology: language === "id" ? "Data & Metodologi" : "Data & Methodology",
+        impact: language === "id" ? "Hasil & Insight" : "Results & Insights",
+      }
+    : {
+        challenge: language === "id" ? "Latar Belakang & Masalah" : "Problem Statement",
+        methodology: language === "id" ? "Arsitektur & Implementasi" : "Architecture & Implementation",
+        impact: language === "id" ? "Hasil & Dampak" : "Outcome & Impact",
+      };
 
   const btnStyle = {
     display: "inline-flex",
@@ -116,34 +129,38 @@ export default function ProjectModal({ project, onClose }) {
         <p style={{ color: "#555", fontSize: "14px", lineHeight: 1.75, marginBottom: "20px" }}>{tData(p.fullDesc)}</p>
 
         <div className="cs-section">
-          <div className="cs-title"><i className="fas fa-exclamation-circle"></i> {t("proj_modal_challenge")}</div>
+          <div className="cs-title"><i className="fas fa-exclamation-circle"></i> {sectionLabels.challenge}</div>
           <div className="cs-text">{tData(p.problem)}</div>
         </div>
 
         <div className="cs-section">
-          <div className="cs-title"><i className="fas fa-cogs"></i> {t("proj_modal_methodology")}</div>
+          <div className="cs-title"><i className="fas fa-cogs"></i> {sectionLabels.methodology}</div>
           <div className="cs-text">{tData(p.methodology)}</div>
         </div>
 
         <div className="cs-section">
-          <div className="cs-title"><i className="fas fa-chart-line"></i> {t("proj_modal_impact")}</div>
+          <div className="cs-title"><i className="fas fa-chart-line"></i> {sectionLabels.impact}</div>
           <div className="cs-text">{tData(p.impact)}</div>
         </div>
 
-        <div
-          style={{
-            display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: "8px",
-            background: "#f5f6fa", borderRadius: "12px", padding: "14px",
-            marginBottom: "20px", border: "1px solid rgba(13,31,61,0.06)",
-          }}
-        >
-          {p.metrics.map((m, i) => (
-            <div key={i} style={{ textAlign: "center" }}>
-              <p style={{ fontWeight: 700, fontSize: "15px", color: "#0d1f3d" }}>{m.value}</p>
-              <p style={{ fontSize: "11px", color: "#888" }}>{tData(m.label)}</p>
-            </div>
-          ))}
-        </div>
+        {p.metrics && p.metrics.length > 0 && (
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: `repeat(${Math.min(p.metrics.length, 3)}, 1fr)`,
+              gap: "8px",
+              background: "#f5f6fa", borderRadius: "12px", padding: "14px",
+              marginBottom: "20px", border: "1px solid rgba(13,31,61,0.06)",
+            }}
+          >
+            {p.metrics.map((m, i) => (
+              <div key={i} style={{ textAlign: "center" }}>
+                <p style={{ fontWeight: 700, fontSize: "15px", color: "#0d1f3d" }}>{m.value}</p>
+                <p style={{ fontSize: "11px", color: "#888" }}>{tData(m.label)}</p>
+              </div>
+            ))}
+          </div>
+        )}
 
         <div style={{ display: "flex", flexWrap: "wrap", gap: "6px", marginBottom: "20px" }}>
           {p.tags.map((t, i) => {
